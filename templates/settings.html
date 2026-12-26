@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | MEDORA AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 14px;
+            background: #202020;
+            color: white;
+        }
+        .settings-container select {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0 22px;
+            border-radius: 8px;
+            background: #303030;
+            color: white;
+            border: 1px solid #555;
+        }
+        .settings-container button {
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <main class="settings-container">
+        <h1>MEDORA Settings</h1>
+        <p>Customize how MEDORA explains medical topics.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <label>{{ form.age_group.label }}</label>
+            {{ form.age_group() }}
+
+            <label>{{ form.language.label }}</label>
+            {{ form.language() }}
+
+            {{ form.submit() }}
+        </form>
+
+        <p><a href="{{ url_for('dashboard') }}">Back to MEDORA</a></p>
+    </main>
+</body>
+</html>

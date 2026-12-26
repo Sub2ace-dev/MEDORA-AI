@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEDORA AI - Preferences</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0b1020;
+            color: #f5f7ff;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .panel {
+            width: 100%;
+            max-width: 480px;
+            background: #151d32;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid #293653;
+        }
+
+        h1 { margin-top: 0; font-size: 30px; }
+        p { color: #aab5cc; line-height: 1.5; }
+
+        label {
+            display: block;
+            margin: 22px 0 9px;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid #394967;
+            background: #0d1528;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: #6478ff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover { background: #5065ed; }
+
+        .skip {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #aab5cc;
+            text-decoration: none;
+        }
+
+        .skip:hover { color: white; }
+        .flash { color: #ffaaaa; }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h1>{% if onboarding %}Welcome to MEDORA AI{% else %}Your Settings{% endif %}</h1>
+
+        <p>
+            Choose your age group and preferred language.
+            MEDORA will adapt how it explains medical information.
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="flash">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+
+            <label for="age_group">Your age group</label>
+            {{ form.age_group() }}
+
+            <label for="language">Preferred language</label>
+            {{ form.language() }}
+
+            <button type="submit" name="action" value="save">
+                Save and continue
+            </button>
+
+            {% if onboarding %}
+                <button type="submit" name="action" value="skip"
+                        style="background:#303c55; margin-top:12px;">
+                    Skip for now
+                </button>
+            {% endif %}
+        </form>
+
+        {% if not onboarding %}
+            <a class="skip" href="{{ url_for('dashboard') }}">Back to chat</a>
+        {% endif %}
+    </div>
+</body>
+</html>

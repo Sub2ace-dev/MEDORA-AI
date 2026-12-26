@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | MEDORA AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>MEDORA AI</h1>
+        <p>Welcome back!</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            {{ form.email(placeholder="Email address") }}
+            {{ form.password(placeholder="Password") }}
+            {{ form.submit(class="main-button", value="Log in") }}
+        </form>
+
+        <p>New here? <a href="{{ url_for('register') }}">Create account</a></p>
+    </div>
+</body>
+</html>
