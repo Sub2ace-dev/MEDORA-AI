@@ -13,3 +13,5 @@ instance/
 
 .venv/
 venv/
+
+memory/chat_history.json
